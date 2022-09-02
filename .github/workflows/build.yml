@@ -20,7 +20,7 @@ jobs:
     - run: cd runtime && git checkout release/6.0
     - run: cd runtime && sudo chmod +x ./build.sh
 #     - run: cd runtime && ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
-    - run: cd runtime && ./build.sh -projects /src/libraries/System.Net.Http/System.Net.Http.sln -c Release
+    - run: cd runtime && ./build.sh -projects src/libraries/System.Net.Http/System.Net.Http.sln -c Release
     - run: ls runtime/
     - run: ls runtime/artifacts
     - run: ls runtime/artifacts/bin
