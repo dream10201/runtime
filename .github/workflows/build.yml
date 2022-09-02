@@ -18,6 +18,6 @@ jobs:
         sudo apt-get install -y cmake llvm clang build-essential python curl git lldb liblldb-dev libunwind8 libunwind8-dev gettext libicu-dev liblttng-ust-dev libssl-dev libnuma-dev libkrb5-dev zlib1g-dev ninja-build
     - run: git clone https://github.com/dotnet/runtime.git
     - run: cd runtime && git checkout release/6.0
-    - run: sudo chmod +x ./build.sh
-    - run: ./build.sh
+    - run: cd runtime && sudo chmod +x ./build.sh
+    - run: cd runtime && ./build.sh
         
