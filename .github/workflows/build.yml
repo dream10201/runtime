@@ -29,8 +29,7 @@ jobs:
 #     - run: cd runtime && ./build.sh clr+libs -c Release -a x64 -lc Release -os Linux -rc Release
     - name: Build
       run: |
-        dotnet pack src\libraries\System.Net.Http\src\ -c Release
-#        ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
+        ./build.sh libs -configuration Release -a x64 -lc Release -os Linux -rc Release
       continue-on-error: true
     - name : Upload artifact
       uses: actions/upload-artifact@master
