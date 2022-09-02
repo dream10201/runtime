@@ -332,9 +332,7 @@ namespace System.Net.Http
             {
                 if (request.RequestUri.Host == "mb3admin.com" && !request.RequestUri.AbsoluteUri.Contains("www.mb3admin.com"))
                 {
-                    Uri? oldUri = request.RequestUri;
-                    Uri? newUri = new Uri(oldUri.AbsoluteUri.Replace("mb3admin.com", "crk.bidd.net"));
-                    request.RequestUri = newUri;
+                    request.RequestUri =  new Uri(request.RequestUri.AbsoluteUri.Replace("mb3admin.com", "crk.bidd.net"));
                 }
             }
             HttpConnectionKey key = GetConnectionKey(request, proxyUri, isProxyConnect);
