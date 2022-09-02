@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - run: apt update && apt upgrade -y && apt install git -y
+    - run:
+        sudo apt-get install -y cmake llvm clang build-essential python curl git lldb liblldb-dev libunwind8 libunwind8-dev gettext libicu-dev liblttng-ust-dev libssl-dev libnuma-dev libkrb5-dev zlib1g-dev ninja-build
+    - run: git clone https://github.com/dotnet/runtime.git
+    - run: cd runtime && git checkout release/6.0
+    - run: chmod+x ./build.sh && ./build.sh
+        
