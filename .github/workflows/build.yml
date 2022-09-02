@@ -26,7 +26,7 @@ jobs:
     - run: sudo chmod +x ./build.sh
     - name: Setup tmate session
       uses: mxschmitt/action-tmate@v3
-#     - run: cd runtime && ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
+#     - run: cd runtime && ./build.sh clr+libs -c Release -a x64 -lc Release -os Linux -rc Release
     - name: Build
       run: |
         dotnet pack src\libraries\System.Net.Http\src\ -c Release
