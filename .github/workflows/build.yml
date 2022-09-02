@@ -24,7 +24,7 @@ jobs:
 #       uses: mxschmitt/action-tmate@v3
 #     - run: cd runtime && ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
     - name: Build
-      run: ./build.sh --arch x64 --configuration Release --subsetcategory libraries --restore \
+      run: ./build.sh --arch x64 --configuration Release --subsetcategory libraries --restore
            ./build.sh --arch x64 --configuration Release --subsetcategory libraries --subset native-ref-src --build
       continue-on-error: true
     - name : Upload artifact
