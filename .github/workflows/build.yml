@@ -26,7 +26,6 @@ jobs:
     - run: sudo chmod +x ./build.sh
 #     - name: Setup tmate session
 #       uses: mxschmitt/action-tmate@v3
-#     - run: cd runtime && ./build.sh clr+libs -c Release -a x64 -lc Release -os Linux -rc Release
     - name: Build
       run: |
         ./build.sh libs -configuration Release -a x64 -lc Release -os Linux -rc Release
