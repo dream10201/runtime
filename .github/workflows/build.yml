@@ -16,17 +16,16 @@ jobs:
     - run: sudo apt update && sudo apt upgrade -y && sudo apt install git -y
     - run:
         sudo apt-get install -y cmake llvm clang build-essential python curl git lldb liblldb-dev libunwind8 libunwind8-dev gettext libicu-dev liblttng-ust-dev libssl-dev libnuma-dev libkrb5-dev zlib1g-dev ninja-build
-    - run: git clone https://github.com/dotnet/runtime.git
-    - run: cd runtime && git checkout release/6.0
-    - run: cd runtime && sudo chmod +x ./build.sh
-    - uses: actions/checkout@v2
+    - run: git clone https://github.com/dotnet/runtime.git && cd runtime && mv * ../ && cd ../ && rm -r runtime
+    - run: git checkout release/6.0
+    - run: sudo chmod +x ./build.sh
     - name: Setup tmate session
       uses: mxschmitt/action-tmate@v3
 #     - run: cd runtime && ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
-    - run: cd runtime && ./build.sh -projects src/libraries/*/System.Net.Http.sln -c Release
-    - run: ls runtime/
-    - run: ls runtime/artifacts
-    - run: ls runtime/artifacts/bin
+    - run: ./build.sh -projects src/libraries/*/System.Net.Http.sln -c Release
+    - run: ls
+    - run: ls artifacts
+    - run: ls artifacts/bin
     - name : Upload artifact
       uses: actions/upload-artifact@master
       if: always()
