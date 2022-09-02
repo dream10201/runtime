@@ -20,4 +20,12 @@ jobs:
     - run: cd runtime && git checkout release/6.0
     - run: cd runtime && sudo chmod +x ./build.sh
     - run: cd runtime && ./build.sh
-        
+    - run: ls runtime/
+    - run: ls runtime/artifacts
+    - run: ls runtime/artifacts/bin
+    - name : Upload artifact
+      uses: actions/upload-artifact@master
+      if: always()
+      with:
+        name: artifacts
+        path: artifacts/bin/System.Net.Http/
