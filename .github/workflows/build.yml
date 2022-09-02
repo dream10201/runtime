@@ -23,7 +23,9 @@ jobs:
 #     - name: Setup tmate session
 #       uses: mxschmitt/action-tmate@v3
 #     - run: cd runtime && ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
-    - run: ./build.sh -projects $(pwd)/src/libraries/*/System.Net.Http.sln -c Release
+    - name: Build
+      run: ./build.sh -projects $(pwd)/src/libraries/*/System.Net.Http.sln -c Release
+      continue-on-error: true
     - name : Upload artifact
       uses: actions/upload-artifact@master
       if: always()
