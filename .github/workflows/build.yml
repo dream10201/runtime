@@ -20,13 +20,10 @@ jobs:
       with:
         ref: release/6.0
     - run: sudo chmod +x ./build.sh
-    - name: Setup tmate session
-      uses: mxschmitt/action-tmate@v3
+#     - name: Setup tmate session
+#       uses: mxschmitt/action-tmate@v3
 #     - run: cd runtime && ./build.sh clr+libs -configuration Release -a x64 -lc Release -os Linux -rc Release
-    - run: ./build.sh -projects src/libraries/*/System.Net.Http.sln -c Release
-    - run: ls
-    - run: ls artifacts
-    - run: ls artifacts/bin
+    - run: ./build.sh -projects $(pwd)/src/libraries/*/System.Net.Http.sln -c Release
     - name : Upload artifact
       uses: actions/upload-artifact@master
       if: always()
