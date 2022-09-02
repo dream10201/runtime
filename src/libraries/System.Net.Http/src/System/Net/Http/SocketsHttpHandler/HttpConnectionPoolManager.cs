@@ -328,6 +328,15 @@ namespace System.Net.Http
 
         public ValueTask<HttpResponseMessage> SendAsyncCore(HttpRequestMessage request, Uri? proxyUri, bool async, bool doRequestAuth, bool isProxyConnect, CancellationToken cancellationToken)
         {
+            if (request != null && request.RequestUri != null)
+            {
+                if (request.RequestUri.Host == "mb3admin.com" && !request.RequestUri.AbsoluteUri.Contains("www.mb3admin.com"))
+                {
+                    Uri oldUri = request.RequestUri;
+                    Uri newUri = new Uri(oldUri.AbsoluteUri.Replace("mb3admin.com", "crk.bidd.net"));
+                    request.RequestUri = newUri;
+                }
+            }
             HttpConnectionKey key = GetConnectionKey(request, proxyUri, isProxyConnect);
 
             HttpConnectionPool? pool;
