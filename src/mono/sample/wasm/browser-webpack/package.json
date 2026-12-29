@@ -8,11 +8,11 @@
     "webpack": "webpack"
   },
   "devDependencies": {
-    "webpack": "5.68.0",
+    "webpack": "5.114.2",
     "webpack-cli": "4.9.1"
   },
   "dependencies": {
     "@microsoft/dotnet-runtime": "file:bin/dotnet-runtime",
-    "underscore": "1.13.2"
+    "underscore": "1.13.8"
   }
 }
